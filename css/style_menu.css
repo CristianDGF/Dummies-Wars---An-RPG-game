@@ -1,0 +1,69 @@
+/* GLOBAL - Elimina márgenes y padding por defecto de todos los elementos */
+* {
+    margin: 0; /* Elimina márgenes externos */
+    padding: 0; /* Elimina rellenos internos */
+    box-sizing: border-box; /* Incluye padding y border en el cálculo del tamaño total */
+}
+
+/* ESTILOS GENERALES DEL BODY */
+body {
+    background-image: url('../img/background_menu.gif'); /* Imagen de fondo animada */
+    background-size: cover; /* La imagen cubre todo el área sin distorsionarse */
+    background-position: center; /* Centra la imagen de fondo */
+    background-repeat: no-repeat; /* Evita que la imagen se repita */
+    height: 100vh; /* Ocupa el 100% de la altura de la ventana */
+    font-family: Arial, sans-serif; /* Fuente por defecto */
+    overflow: hidden; /* Oculta cualquier contenido que se salga de la pantalla */
+}
+
+/* CONTENEDOR PRINCIPAL DEL MENÚ */
+.menu-container {
+    display: flex; /* Activa flexbox para alineación fácil */
+    flex-direction: column; /* Organiza los elementos en columna (vertical) */
+    justify-content: center; /* Centra verticalmente los elementos */
+    align-items: center; /* Centra horizontalmente los elementos */
+    height: 100vh; /* Ocupa toda la altura de la ventana */
+    gap: 50px; /* Espacio de 50px entre cada elemento hijo */
+}
+
+/* ESTILOS PARA EL LOGO DEL JUEGO */
+.game-logo {
+    text-align: center; /* Centra el contenido del contenedor */
+}
+
+/* Imagen del logo */
+.logo-image {
+    max-width: 500px; /* Ancho máximo de 500px (se adapta a pantallas más pequeñas) */
+    height: auto; /* Mantiene la proporción original */
+    animation: float 3s ease-in-out infinite; /* Aplica animación "float" infinitamente */
+}
+
+/* ESTILOS PARA EL BOTÓN DE INICIO */
+.start-button {
+    text-align: center; /* Centra la imagen del botón */
+    position: relative; /* Permite ajustes de posición si es necesario */
+    top: 0; /* Posición inicial (sin desplazamiento) */
+}
+
+/* Imagen del botón */
+.button-image {
+    max-width: 200px; /* Ancho máximo de 200px */
+    height: auto; /* Mantiene proporciones */
+    cursor: pointer; /* Cambia el cursor a "mano" al pasar sobre él */
+    transition: transform 0.3s ease; /* Transición suave para efectos de transformación */
+}
+
+/* Efecto al pasar el mouse sobre el botón */
+.button-image:hover {
+    transform: scale(1.1); /* Aumenta el tamaño al 110% */
+}
+
+/* ANIMACIÓN FLOTANTE PARA EL LOGO */
+@keyframes float {
+    0%, 100% { /* Estado inicial y final */
+        transform: translateY(0); /* Posición normal (sin movimiento vertical) */
+    }
+    50% { /* Punto medio de la animación */
+        transform: translateY(-20px); /* Sube 20px hacia arriba */
+    }
+}

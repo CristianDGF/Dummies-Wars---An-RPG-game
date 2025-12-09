@@ -1,0 +1,616 @@
+/* Contenedor principal - Layout flex con tres secciones */
+.container-fluid {
+  background-color: #000;
+  min-height: 100vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  gap: 20px;
+  position: relative;
+}
+
+/* Contenedor central para el tablero */
+.board-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Wrapper del tablero */
+#chess-board-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  height: 100%;
+}
+
+/* Tablero de ajedrez - Grid de 12x12 casillas */
+#chess-board {
+  display: grid;
+  grid-template: repeat(12, 1fr) / repeat(12, 1fr);
+  width: 90vmin;
+  height: 90vmin;
+  min-width: 500px;
+  min-height: 500px;
+  max-width: 800px;
+  max-height: 800px;
+  background: url('../img/board_green.png') center/cover;
+  border-radius: 10px;
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+}
+
+/* PANEL LATERAL (interfaz de doom/acciones) */
+#doom-panel {
+  width: 280px;
+  min-width: 280px;
+  background: #5b2f12;
+  border: 4px solid #2a1106;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+  z-index: 9999;
+  font-family: 'Medieval', sans-serif;
+  height: auto;
+  min-height: 500px;
+  max-height: 700px;
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+/* BOTÓN GLOBAL PARA TERMINAR TURNO - AHORA A LA DERECHA COMO FLEX ITEM */
+.global-end-turn-btn {
+  width: 280px;
+  min-width: 280px;
+  background: #1e90ff;
+  color: white;
+  border: 2px solid #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  font: 18px 'Medieval', sans-serif;
+  z-index: 1000;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+/* Efecto hover para botón de terminar turno */
+.global-end-turn-btn:hover {
+  background: #63b3ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Efecto active (al hacer click) */
+.global-end-turn-btn:active {
+  transform: translateY(0);
+}
+
+/* Estado deshabilitado del botón */
+.global-end-turn-btn.disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  border-color: #999;
+}
+
+/* Hover en estado deshabilitado (sin cambios) */
+.global-end-turn-btn.disabled:hover {
+  background: #6c757d;
+  transform: none;
+  box-shadow: none;
+}
+
+/* RESPONSIVIDAD */
+/* Para pantallas muy grandes */
+@media (min-width: 1600px) {
+  #doom-panel {
+    width: 300px;
+    min-width: 300px;
+  }
+  
+  .global-end-turn-btn {
+    width: 300px;
+    min-width: 300px;
+  }
+}
+
+/* Para pantallas medianas (1200px-1400px) */
+@media (max-width: 1400px) {
+  #doom-panel {
+    width: 260px;
+    min-width: 260px;
+  }
+  
+  .global-end-turn-btn {
+    width: 260px;
+    min-width: 260px;
+  }
+  
+  #chess-board {
+    width: 85vmin;
+    height: 85vmin;
+  }
+}
+
+/* Para pantallas más pequeñas (1024px-1200px) */
+@media (max-width: 1200px) {
+  #doom-panel {
+    width: 240px;
+    min-width: 240px;
+  }
+  
+  .global-end-turn-btn {
+    width: 240px;
+    min-width: 240px;
+  }
+  
+  #chess-board {
+    width: 80vmin;
+    height: 80vmin;
+    min-width: 450px;
+    min-height: 450px;
+  }
+  
+  #doom-img-box,
+  #doom-text-box {
+    height: 180px;
+  }
+}
+
+/* Para pantallas con poca altura */
+@media (max-height: 800px) {
+  #doom-panel {
+    max-height: 600px;
+    min-height: 400px;
+  }
+  
+  #chess-board {
+    min-height: 450px;
+    min-width: 450px;
+  }
+}
+
+/* Para evitar que elementos se salgan de la pantalla en pantallas pequeñas */
+@media (max-width: 1100px) {
+  #doom-panel {
+    width: 220px;
+    min-width: 220px;
+  }
+  
+  .global-end-turn-btn {
+    width: 220px;
+    min-width: 220px;
+  }
+  
+  #chess-board {
+    min-width: 400px;
+    min-height: 400px;
+  }
+}
+
+/* Para pantallas muy pequeñas de escritorio */
+@media (max-width: 1000px) {
+  /* En pantallas muy pequeñas, cambiamos a layout vertical */
+  .container-fluid {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  
+  #doom-panel {
+    width: 90%;
+    max-width: 400px;
+    min-width: auto;
+    margin: 10px auto;
+    order: 1;
+  }
+  
+  .board-container {
+    width: 100%;
+    order: 2;
+  }
+  
+  #chess-board {
+    width: 85vmin;
+    height: 85vmin;
+    min-width: 400px;
+    min-height: 400px;
+    margin: 0 auto;
+  }
+  
+  .global-end-turn-btn {
+    width: 90%;
+    max-width: 400px;
+    min-width: auto;
+    margin: 10px auto;
+    order: 3;
+  }
+}
+
+/* Para pantallas muy pequeñas */
+@media (max-width: 768px) {
+  #chess-board {
+    min-width: 350px;
+    min-height: 350px;
+    width: 90vmin;
+    height: 90vmin;
+  }
+  
+  #doom-panel {
+    max-height: 500px;
+  }
+  
+  #doom-img-box,
+  #doom-text-box {
+    height: 150px;
+  }
+}
+
+/* Para pantallas extra pequeñas */
+@media (max-width: 480px) {
+  #chess-board {
+    min-width: 300px;
+    min-height: 300px;
+    width: 95vmin;
+    height: 95vmin;
+  }
+  
+  .container-fluid {
+    padding: 10px;
+  }
+  
+  #doom-panel,
+  .global-end-turn-btn {
+    width: 95%;
+  }
+}
+
+/* Casilla individual del tablero */
+.square {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* OBSTÁCULOS - Elementos decorativos del tablero */
+.obstacle {
+  width: 85%;
+  height: 85%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.5));
+}
+
+.obstacle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.obstacle[data-type="mountain"] {
+  transform: translate(-50%, -48%);
+}
+
+.obstacle[data-type="trees"] {
+  transform: translate(-23px, -18px);
+}
+
+/* PIEZAS DE AJEDREZ */
+.piece {
+  width: 85%;
+  height: 85%;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.piece.white img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transform: translate(-1px, -5px);
+}
+
+.piece.black img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transform: translate(-1px, 5px);
+}
+
+/* BARRA DE VIDA (HP) */
+.hp-bar {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  height: 8px;
+  background: rgba(60, 0, 0, 0.5);
+  border-radius: 6px;
+  overflow: hidden;
+  display: none;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.hp-fill {
+  width: 100%;
+  height: 100%;
+  background: #27ff43;
+  transition: width 0.25s ease-in-out;
+}
+
+/* ESTILOS DE RESALTADO PARA CASILLAS */
+.square.highlight,
+.square.attack-range,
+.square.heal-range {
+  z-index: 2;
+}
+
+.square.highlight {
+  background-color: rgba(0, 255, 0, 0.35) !important;
+  outline: 5px solid rgba(0, 255, 0, 0.9);
+  outline-offset: -3px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.square.attack-range {
+  background-color: rgba(255, 0, 0, 0.35) !important;
+  outline: 5px solid rgba(255, 0, 0, 0.9);
+  outline-offset: -3px;
+  border-radius: 4px;
+}
+
+.square.heal-range {
+  background-color: rgba(0, 100, 255, 0.35) !important;
+  outline: 5px solid rgba(0, 100, 255, 0.9);
+  outline-offset: -3px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Cuadro superior para imagen */
+#doom-img-box {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(#613319, #3c1d0c);
+  border-radius: 10px;
+  border: 3px solid #2a1106;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+#doom-img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Cuadro central para texto */
+#doom-text-box {
+  margin-top: 15px;
+  background: #eec28a;
+  border: 3px solid #7a4a23;
+  border-radius: 10px;
+  padding: 12px;
+  height: 200px;
+  overflow-y: auto;
+  color: #3b1a03;
+  font-size: 15px;
+  line-height: 1.3;
+  text-shadow: 1px 1px 1px rgba(255,255,255,0.2);
+  flex: 1;
+}
+
+#doom-text-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+#doom-text-box::-webkit-scrollbar-track {
+  background: #d4b484;
+  border-radius: 4px;
+}
+
+#doom-text-box::-webkit-scrollbar-thumb {
+  background: #7a4a23;
+  border-radius: 4px;
+}
+
+/* Contenedor de botones del panel doom */
+.doom-btns {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Botones individuales doom */
+.doom-btn {
+  flex: 1;
+  background: #cfa448;
+  border: 3px solid #5e3a16;
+  border-radius: 8px;
+  padding: 8px 0;
+  font-family: 'Medieval';
+  color: #2c1503;
+  cursor: pointer;
+  transition: 0.2s;
+  text-align: center;
+  font-size: 16px;
+}
+
+.doom-btn:hover {
+  background: #f1c76a;
+  transform: translateY(-2px);
+}
+
+.doom-btn:active {
+  transform: translateY(0);
+}
+
+/* MENÚ DE ACCIONES (contextual) */
+.action-menu {
+  position: absolute;
+  background: rgba(15, 15, 15, 0.92);
+  border: 2px solid #fff;
+  padding: 8px;
+  border-radius: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 99999;
+}
+
+.action-btn {
+  background: #1e90ff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 130px;
+  text-align: center;
+  font: 18px 'Medieval', sans-serif;
+}
+
+.action-btn:hover {
+  background: #63b3ff;
+}
+
+/* FUENTE PERSONALIZADA MEDIEVAL */
+@font-face {
+  font-family: 'Medieval';
+  src: url('../fonts/JMH Beda.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Estilo específico para el botón con ID disabled */
+#global-end-turn.disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ANIMACIÓN PARA TEXTO FLOTANTE */
+@keyframes floatUp {
+  0% { 
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+  100% { 
+    transform: translate(-50%, -80px);
+    opacity: 0;
+  }
+}
+
+.floating-text {
+  position: fixed;
+  color: #ff4444;
+  font: bold 24px 'Medieval', sans-serif;
+  z-index: 10000;
+  pointer-events: none;
+  animation: floatUp 1.5s ease-out forwards;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+
+/* OVERLAY DE FIN DE JUEGO */
+.game-over-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 99999;
+  display: none;
+  backdrop-filter: blur(3px);
+}
+
+/* MENÚ DE FIN DE JUEGO */
+.game-over-menu {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(15, 15, 15, 0.95);
+  border: 3px solid #fff;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  z-index: 100000;
+  display: none;
+  min-width: 300px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.game-over-title {
+  font: 28px 'Medieval', sans-serif;
+  color: #fff;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.game-over-btn {
+  background: #1e90ff;
+  color: white;
+  border: 2px solid #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: 18px 'Medieval', sans-serif;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  width: 200px;
+}
+
+.game-over-btn:hover {
+  background: #63b3ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* OCULTAR BOTÓN DE MOVER */
+.action-menu button[data-command="move"] {
+  transition: all 0.3s ease;
+}
+
+.action-menu button[data-command="move"][style*="display: none"] {
+  display: none !important;
+}

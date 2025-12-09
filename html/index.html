@@ -1,0 +1,49 @@
+<!--
+This program was developed by:
+Cristian David Gutiérrez Fernández
+Carlos Naín Osorio Quintero
+Arturo Uriel Sosa Ortiz
+Anthony Alexander Zarate Bautista
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dummies Wars</title>
+    <link rel="stylesheet" href="../css/style_menu.css">
+</head>
+<body>
+    <div class="menu-container">
+        <!-- Logo del juego -->
+        <div class="game-logo">
+            <img src="../img/title.jpeg" alt="Nombre del Juego" class="logo-image">
+        </div>
+        
+        <!-- Botón de inicio -->
+        <div class="start-button">
+            <a href="board.html">
+                <img src="../img/start_button.jpeg" alt="Comenzar Juego" class="button-image">
+            </a>
+        </div>
+    </div>
+
+    <!-- MÚSICA DE FONDO -->
+  <audio id="bg-music" loop>
+    <source src="../aud/MUSICA_MENU_tal_vez.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const bgMusic = document.getElementById("bg-music");
+      if (!bgMusic) return;
+
+      bgMusic.volume = 0.45;
+
+      setTimeout(() => {
+        bgMusic.play().catch(() => {});
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
